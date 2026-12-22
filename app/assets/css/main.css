@@ -1,0 +1,186 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  /* Typography */
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-quote: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  /* Brand scale (primary) — anchored on design.md tokens */
+  --color-brand-50: #FFF3EE;
+  --color-brand-100: #FFE0D4;
+  --color-brand-200: #FFC0A8;
+  --color-brand-300: #FF9970;
+  --color-brand-400: #FF6F38;
+  --color-brand-500: #F64E0B;
+  --color-brand-600: #D63F03;
+  --color-brand-700: #B13202;
+  --color-brand-800: #8D2906;
+  --color-brand-900: #73240A;
+  --color-brand-950: #3E0F02;
+
+  /* Accent / Error scale — anchored on #F31D41 */
+  --color-accent-50: #FFF0F3;
+  --color-accent-100: #FFE0E6;
+  --color-accent-200: #FFC2CE;
+  --color-accent-300: #FF93A8;
+  --color-accent-400: #FF5576;
+  --color-accent-500: #F31D41;
+  --color-accent-600: #D41436;
+  --color-accent-700: #B20E2C;
+  --color-accent-800: #930F28;
+  --color-accent-900: #7B1226;
+  --color-accent-950: #450511;
+
+  /* Info scale — anchored on #1F5FD6 */
+  --color-info-50: #EFF5FF;
+  --color-info-100: #DBE8FE;
+  --color-info-200: #BFD6FE;
+  --color-info-300: #93BBFD;
+  --color-info-400: #5E95FA;
+  --color-info-500: #1F5FD6;
+  --color-info-600: #184DB0;
+  --color-info-700: #153E8E;
+  --color-info-800: #153574;
+  --color-info-900: #172E5F;
+  --color-info-950: #0F1D3D;
+
+  /* Success scale — anchored on #22A34A */
+  --color-success-50: #F0FDF4;
+  --color-success-100: #DCFCE7;
+  --color-success-200: #BBF7D0;
+  --color-success-300: #86EFAC;
+  --color-success-400: #4ADE80;
+  --color-success-500: #22A34A;
+  --color-success-600: #1B843B;
+  --color-success-700: #166830;
+  --color-success-800: #15532A;
+  --color-success-900: #144424;
+  --color-success-950: #092613;
+
+  /* Warm neutral scale — anchored on #FAF8F7, #EDE5E2, #6B625E, #171412 */
+  --color-warm-50: #FAF8F7;
+  --color-warm-100: #F4EFEC;
+  --color-warm-200: #EDE5E2;
+  --color-warm-300: #DDD2CE;
+  --color-warm-400: #B7A9A4;
+  --color-warm-500: #8E827D;
+  --color-warm-600: #6B625E;
+  --color-warm-700: #504946;
+  --color-warm-800: #36302E;
+  --color-warm-900: #1F1B19;
+  --color-warm-950: #171412;
+
+  /* Direct semantic aliases from design.md */
+  --color-accent: #F31D41;
+  --color-info: #1F5FD6;
+  --color-success: #22A34A;
+  --color-page: #FAF8F7;
+  --color-surface: #FFFFFF;
+  --color-border: #EDE5E2;
+  --color-ink: #171412;
+  --color-muted: #6B625E;
+
+  /* Peach gradient endpoints (landing hero, auth brand panel, mobile app header ONLY) */
+  --color-peach-start: #FF9B86;
+  --color-peach-end: #FFDFD4;
+
+  /* Type scale from design.md: 12 / 14 / 16 / 20 / 24 / 32 px */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Nuxt UI semantic variable mapping (light mode only) */
+  --ui-primary: var(--color-brand-600);
+  --ui-info: var(--color-info-500);
+  --ui-success: var(--color-success-500);
+  --ui-error: var(--color-accent-600);
+
+  --ui-bg: var(--color-page);
+  --ui-bg-muted: var(--color-brand-50);
+  --ui-bg-elevated: var(--color-surface);
+  --ui-bg-accented: var(--color-brand-100);
+  --ui-bg-inverted: var(--color-ink);
+
+  --ui-border: var(--color-border);
+  --ui-border-muted: var(--color-border);
+  --ui-border-accented: var(--color-warm-300);
+
+  --ui-text-dimmed: var(--color-muted);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-toned: var(--color-ink);
+  --ui-text: var(--color-ink);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-inverted: var(--color-surface);
+
+  --ui-radius: 0.5rem;
+  --ui-container: 90rem; /* 1440px */
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    font-size: 0.875rem; /* 14px default body */
+    line-height: 1.5;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    min-block-size: 100dvh;
+    overflow-x: clip;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Approved peach gradient: landing hero, auth brand panel, and mobile app header ONLY */
+.bg-peach-gradient {
+  background-image: linear-gradient(135deg, var(--color-peach-start) 0%, var(--color-peach-end) 100%);
+}
+
+/* Motivational quotes only (Playfair Display italic) */
+.font-quote {
+  font-family: var(--font-quote);
+  font-style: italic;
+}
+
+/* Landing hero fluid display size */
+.text-hero {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}

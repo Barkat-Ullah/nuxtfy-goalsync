@@ -1,0 +1,1 @@
+Before any UI work, read design.md in the project root and follow it.
