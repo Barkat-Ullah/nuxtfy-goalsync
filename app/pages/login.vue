@@ -37,8 +37,8 @@ async function onSubmit(event: FormSubmitEvent<LoginFormState>) {
       : 'user_approved'
 
     toast.add({
-      title: 'Signed in',
-      description: 'Welcome back to GoalShare.',
+      title: 'Welcome back',
+      description: 'You are signed in to GoalShare.',
       icon: 'i-lucide-check-circle-2',
       color: 'success'
     })
@@ -62,10 +62,10 @@ async function handleGoogleLogin() {
   <div>
     <div class="mb-6">
       <h1 class="text-2xl font-bold tracking-tight text-ink">
-        Log in to GoalShare
+        Welcome Back
       </h1>
-      <p class="mt-1.5 text-sm text-muted">
-        Welcome back. Enter your email and password to continue.
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Log in to continue managing your clients and boosting your sales.
       </p>
     </div>
 
@@ -131,7 +131,7 @@ async function handleGoogleLogin() {
 
       <UButton
         type="submit"
-        label="Log in"
+        label="Continue"
         color="primary"
         block
         :loading="submitting || switching"
@@ -145,7 +145,7 @@ async function handleGoogleLogin() {
         to="/register"
         class="font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"
       >
-        Create an account
+        Register
       </NuxtLink>
     </p>
 
@@ -161,7 +161,6 @@ async function handleGoogleLogin() {
       @click="handleGoogleLogin"
     />
 
-    <!-- Mock demo quick-access for reviewing user & onboarding flows -->
     <div class="mt-6 rounded-xl border border-border bg-page p-3.5">
       <p class="text-xs font-medium text-muted">
         Mock session shortcuts

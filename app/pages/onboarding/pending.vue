@@ -15,38 +15,34 @@ const selectedPlanName = computed(() => {
 </script>
 
 <template>
-  <section class="rounded-2xl border border-border bg-surface p-6 text-center shadow-xs sm:p-8">
-    <span class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-600" aria-hidden="true">
-      <UIcon name="i-lucide-clock-3" class="size-7" />
-    </span>
+  <AuthStatusCard
+    image-src="/images/status-waiting-approval.png"
+    image-alt="Hourglass representing pending account approval"
+    title="Waiting for Approval"
+    description="We've received your request! Our team is reviewing it carefully — you'll be notified once it's approved."
+  >
+    <template #details>
+      <dl class="divide-y divide-border rounded-xl border border-border bg-page text-sm">
+        <div class="flex items-center justify-between gap-4 px-4 py-3">
+          <dt class="text-muted">
+            Business Type
+          </dt>
+          <dd class="font-medium text-ink">
+            {{ draft.businessType || 'Not provided' }}
+          </dd>
+        </div>
+        <div class="flex items-center justify-between gap-4 px-4 py-3">
+          <dt class="text-muted">
+            Selected Plan
+          </dt>
+          <dd class="font-medium text-ink">
+            {{ selectedPlanName }}
+          </dd>
+        </div>
+      </dl>
+    </template>
 
-    <h1 class="mt-5 text-2xl font-bold tracking-tight text-ink">
-      Account Pending Approval
-    </h1>
-    <p class="mt-2 text-sm leading-relaxed text-muted">
-      Thanks for completing your setup. An administrator is reviewing your registration and you will have full access once approved.
-    </p>
-
-    <dl class="mt-6 divide-y divide-border rounded-xl border border-border bg-page text-left text-sm">
-      <div class="flex items-center justify-between gap-4 px-4 py-3">
-        <dt class="text-muted">
-          Business Type
-        </dt>
-        <dd class="font-medium text-ink">
-          {{ draft.businessType || 'Not provided' }}
-        </dd>
-      </div>
-      <div class="flex items-center justify-between gap-4 px-4 py-3">
-        <dt class="text-muted">
-          Selected Plan
-        </dt>
-        <dd class="font-medium text-ink">
-          {{ selectedPlanName }}
-        </dd>
-      </div>
-    </dl>
-
-    <div class="mt-6 flex flex-col gap-2.5">
+    <template #actions>
       <UButton
         type="button"
         label="Simulate Admin Approval"
@@ -73,6 +69,6 @@ const selectedPlanName = computed(() => {
         class="text-muted hover:text-ink"
         @click="logout('/login')"
       />
-    </div>
-  </section>
+    </template>
+  </AuthStatusCard>
 </template>

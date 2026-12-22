@@ -35,19 +35,22 @@ const state = reactive<RegisterFormState>({
 const submitError = ref<string | null>(null)
 const submitting = ref(false)
 
-async function onSubmit(_event: FormSubmitEvent<RegisterFormState>) {
+async function onSubmit(event: FormSubmitEvent<RegisterFormState>) {
   if (submitting.value || switching.value) return
   submitError.value = null
   submitting.value = true
 
   try {
     toast.add({
-      title: 'Account created',
-      description: 'Let’s finish setting up your profile.',
-      icon: 'i-lucide-check-circle-2',
+      title: 'Verification code sent',
+      description: `Check ${event.data.email} for your 5-digit code.`,
+      icon: 'i-lucide-mail',
       color: 'success'
     })
-    await switchPersona('user_pending', '/onboarding/profile')
+    await navigateTo({
+      path: '/verify',
+      query: { email: event.data.email }
+    })
   } catch {
     submitError.value = 'Could not create your account. Please try again.'
   } finally {
