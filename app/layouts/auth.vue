@@ -3,6 +3,7 @@ const route = useRoute()
 
 const isAdminEntry = computed(() => route.path === '/admin')
 const isCenteredStatus = computed(() => Boolean(route.meta.authCentered))
+const isWideForm = computed(() => Boolean(route.meta.authWide))
 </script>
 
 <template>
@@ -30,36 +31,38 @@ const isCenteredStatus = computed(() => Boolean(route.meta.authCentered))
         :subtitle="isAdminEntry ? 'Admin Portal' : undefined"
       />
 
-      <div class="my-auto max-w-md py-8">
+      <div class="my-auto max-w-md py-6">
         <template v-if="isAdminEntry">
-          <h1 class="text-2xl font-bold tracking-tight text-ink">
+          <h2 class="text-2xl font-bold tracking-tight text-ink">
             GoalShare Administration
-          </h1>
+          </h2>
           <p class="mt-3 text-sm leading-relaxed text-ink/80">
             Authorized access for user management, approvals, subscriptions, and operational reporting.
           </p>
         </template>
 
         <template v-else>
-          <h1 class="text-3xl font-bold tracking-tight text-ink">
-            Turn Your Schedule into Sales
-          </h1>
-          <p class="mt-3 text-base leading-relaxed text-ink/80">
-            Plan daily missions, track client sessions, manage your budget, and stay aligned with your community.
-          </p>
-          <div class="mt-8 rounded-xl border border-ink/10 bg-surface/75 p-5">
-            <p class="text-xs font-medium tracking-wide text-muted uppercase">
-              Illustration slot
-            </p>
-            <p class="mt-1 text-sm text-ink">
-              Reserved for the Figma brand illustration asset when auth screens are implemented.
-            </p>
+          <div class="overflow-hidden rounded-2xl border border-ink/10 bg-surface/40 shadow-sm">
+            <img
+              src="/images/hero-schedule-sales.png"
+              alt="Sales professional moving forward with briefcase"
+              width="259"
+              height="308"
+              class="mx-auto block h-64 w-full object-contain object-center"
+            >
           </div>
+
+          <h2 class="mt-6 text-2xl font-bold tracking-tight text-ink xl:text-3xl">
+            Turn Your Schedule into Sales
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink/80 xl:text-base">
+            Whether you're a barber, beautician, or sales professional — manage clients, track earnings, and grow your business in one app.
+          </p>
         </template>
       </div>
 
       <p v-if="!isAdminEntry" class="font-quote text-base text-ink/85">
-        “Consistency turns daily habits into measurable results.”
+        “No more guesswork, only growth.”
       </p>
       <p v-else class="text-xs text-ink/70">
         GoalShare Internal Console
@@ -76,14 +79,17 @@ const isCenteredStatus = computed(() => Boolean(route.meta.authCentered))
         <NuxtLink
           v-if="!isAdminEntry"
           to="/"
-          class="text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
+          class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
         >
           Home
         </NuxtLink>
       </header>
 
       <main class="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 lg:py-12">
-        <div class="w-full max-w-[440px] min-w-0">
+        <div
+          class="w-full min-w-0"
+          :class="isWideForm ? 'max-w-[540px]' : 'max-w-[440px]'"
+        >
           <slot />
         </div>
       </main>
