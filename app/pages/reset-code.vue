@@ -9,7 +9,7 @@ const toast = useToast()
 const email = computed(() =>
   typeof route.query.email === 'string' && route.query.email.trim()
     ? route.query.email.trim()
-    : undefined
+    : 'hannah.reyes@goalshare.app'
 )
 
 const submitting = ref(false)
@@ -28,14 +28,14 @@ async function handleVerify(code: string) {
 
     toast.add({
       title: 'Reset code verified',
-      description: 'You can now set a new password.',
+      description: 'You can now create a new password.',
       icon: 'i-lucide-check-circle-2',
       color: 'success'
     })
 
     await navigateTo({
       path: '/reset-password',
-      query: email.value ? { email: email.value } : undefined
+      query: { email: email.value }
     })
   } finally {
     submitting.value = false
@@ -45,9 +45,7 @@ async function handleVerify(code: string) {
 function handleResend() {
   toast.add({
     title: 'Reset code sent again',
-    description: email.value
-      ? `We sent another 5-digit reset code to ${email.value}.`
-      : 'We sent another 5-digit reset code to your email.',
+    description: `We sent another 5-digit reset code to ${email.value}.`,
     icon: 'i-lucide-mail',
     color: 'primary'
   })
@@ -67,12 +65,17 @@ function handleResend() {
     @resend="handleResend"
   >
     <template #footer>
-      <NuxtLink
-        to="/forgot-password"
-        class="text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
-      >
-        Use a different email
-      </NuxtLink>
+      <div class="flex flex-col items-center gap-1.5">
+        <p class="text-xs text-muted">
+          Demo: enter any 5 digits (e.g. <span class="font-medium text-ink tabular-nums">12345</span>)
+        </p>
+        <NuxtLink
+          to="/forgot-password"
+          class="text-sm font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"
+        >
+          Use a different email
+        </NuxtLink>
+      </div>
     </template>
   </CodeVerificationForm>
 </template>

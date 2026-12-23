@@ -1,22 +1,13 @@
 <script setup lang="ts">
-const route = useRoute()
 const { user, logout } = useAuth()
-const { adminNavItems } = useNavigation()
 
 const drawerOpen = ref(false)
 const sidebarMode = ref<'auto' | 'collapsed' | 'expanded'>('auto')
 
 const sidebarWidthClass = computed(() => {
-  if (sidebarMode.value === 'collapsed') return 'lg:w-[72px]'
+  if (sidebarMode.value === 'collapsed') return 'lg:w-[76px]'
   if (sidebarMode.value === 'expanded') return 'lg:w-64'
-  return 'lg:w-[72px] xl:w-64'
-})
-
-const currentSectionTitle = computed(() => {
-  const match = adminNavItems.find(
-    item => route.path === item.to || route.path.startsWith(`${item.to}/`)
-  )
-  return match?.label ?? 'Admin Console'
+  return 'lg:w-[76px] xl:w-64'
 })
 
 function toggleDesktopSidebar() {
@@ -31,13 +22,13 @@ function toggleDesktopSidebar() {
 const adminAccountMenu = computed(() => [
   [
     {
-      label: user.value?.name ?? 'Administrator',
+      label: user.value?.name ?? 'Claire Dawson',
       disabled: true
     }
   ],
   [
     {
-      label: 'Log out',
+      label: 'Log Out',
       icon: 'i-lucide-log-out',
       color: 'error' as const,
       onSelect: () => logout('/admin')
@@ -45,59 +36,16 @@ const adminAccountMenu = computed(() => [
   ]
 ])
 
-const displayName = computed(() => user.value?.name ?? 'Admin')
+const displayName = computed(() => user.value?.name ?? 'Claire Dawson')
 </script>
 
 <template>
-  <div class="flex min-h-dvh bg-page text-sm text-ink">
-    <!-- White Admin Sidebar (>= 1024px) -->
-    <aside
-      aria-label="Admin sidebar"
-      class="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 lg:flex"
-      :class="sidebarWidthClass"
-    >
-      <div
-        class="flex h-14 items-center border-b border-border px-4"
-        :class="sidebarMode === 'collapsed' ? 'justify-center px-0' : sidebarMode === 'auto' ? 'lg:justify-center lg:px-0 xl:justify-start xl:px-4' : 'justify-start px-4'"
-      >
-        <BrandLogo
-          to="/admin/users"
-          size="sm"
-          subtitle="Admin"
-          class="hidden xl:inline-flex"
-          :class="sidebarMode === 'expanded' ? '!inline-flex' : sidebarMode === 'collapsed' ? '!hidden' : ''"
-        />
-        <BrandLogo
-          to="/admin/users"
-          size="sm"
-          compact
-          class="inline-flex xl:hidden"
-          :class="sidebarMode === 'collapsed' ? '!inline-flex' : sidebarMode === 'expanded' ? '!hidden' : ''"
-        />
-      </div>
-
-      <AdminSidebarNav :mode="sidebarMode" />
-    </aside>
-
-    <!-- Slide-over Admin Sidebar (< 1024px) -->
-    <USlideover
-      v-model:open="drawerOpen"
-      side="left"
-      title="GoalShare Admin"
-      description="Admin navigation"
-    >
-      <template #body>
-        <div class="-m-4 flex h-full flex-col sm:-m-6">
-          <AdminSidebarNav in-drawer @navigate="drawerOpen = false" />
-        </div>
-      </template>
-    </USlideover>
-
-    <!-- Main column -->
-    <div class="flex min-w-0 flex-1 flex-col">
-      <!-- Dense Admin Top Bar (56px / h-14) -->
-      <header class="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-border bg-surface px-4 md:px-6">
-        <div class="flex min-w-0 items-center gap-2.5">
+  <!-- Distinct Admin Console Layout matching admin-dashboard.png -->
+  <div class="min-h-dvh bg-admin-canvas p-3 text-sm text-ink sm:p-5 lg:p-6">
+    <div class="mx-auto flex w-full max-w-[1440px] flex-col gap-4 sm:gap-6">
+      <!-- Floating white top header bar -->
+      <header class="flex h-16 items-center justify-between gap-3 rounded-2xl bg-surface px-4 shadow-xs sm:h-18 sm:px-6">
+        <div class="flex min-w-0 items-center gap-3">
           <UButton
             icon="i-lucide-menu"
             variant="ghost"
@@ -115,37 +63,72 @@ const displayName = computed(() => user.value?.name ?? 'Admin')
             @click="toggleDesktopSidebar"
           />
 
-          <h1 class="truncate text-sm font-semibold text-ink">
-            {{ currentSectionTitle }}
-          </h1>
+          <NuxtLink
+            to="/admin/users"
+            class="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            aria-label="GoalShare Admin home"
+          >
+            <img
+              src="/images/m-logo.png"
+              alt=""
+              aria-hidden="true"
+              width="991"
+              height="1332"
+              class="h-9 w-auto object-contain"
+            >
+            <span class="text-xl font-bold tracking-tight text-brand-500">
+              GoalShare
+            </span>
+          </NuxtLink>
         </div>
 
-        <div class="flex shrink-0 items-center gap-2">
-          <span class="hidden rounded-md border border-border bg-page px-2 py-0.5 text-xs font-medium text-muted sm:inline-flex">
-            Admin
-          </span>
+        <div class="flex shrink-0 items-center gap-4">
+          <span class="hidden h-7 w-px bg-border sm:block" aria-hidden="true" />
 
           <UDropdownMenu :items="adminAccountMenu" :content="{ align: 'end' }">
             <button
               type="button"
               aria-label="Open admin account menu"
-              class="flex h-10 cursor-pointer items-center gap-2 rounded-lg px-2 transition-colors duration-150 hover:bg-page"
+              class="flex cursor-pointer items-center gap-2 rounded-full p-1 transition-colors duration-150 hover:bg-admin-canvas"
             >
-              <UAvatar :alt="displayName" size="xs" class="bg-brand-100 text-brand-700" />
-              <span class="hidden max-w-36 truncate text-sm font-medium text-ink md:inline">
-                {{ displayName }}
-              </span>
-              <UIcon name="i-lucide-chevron-down" class="size-4 text-muted" aria-hidden="true" />
+              <UAvatar
+                :alt="displayName"
+                size="md"
+                class="bg-brand-100 text-brand-700 ring-1 ring-border"
+              />
             </button>
           </UDropdownMenu>
         </div>
       </header>
 
-      <main class="min-w-0 flex-1 px-4 py-4 md:px-6 md:py-5">
-        <div class="mx-auto w-full max-w-[1440px] min-w-0">
+      <!-- Slide-over Admin Sidebar (< 1024px) -->
+      <USlideover
+        v-model:open="drawerOpen"
+        side="left"
+        title="GoalShare Admin"
+        description="Admin navigation"
+      >
+        <template #body>
+          <div class="-m-4 flex h-full flex-col sm:-m-6">
+            <AdminSidebarNav in-drawer @navigate="drawerOpen = false" />
+          </div>
+        </template>
+      </USlideover>
+
+      <!-- Floating Sidebar + Main Workspace -->
+      <div class="flex min-w-0 items-start gap-6">
+        <aside
+          aria-label="Admin sidebar"
+          class="sticky top-6 hidden min-h-[calc(100dvh-8.5rem)] shrink-0 flex-col rounded-2xl bg-surface shadow-xs transition-[width] duration-200 lg:flex"
+          :class="sidebarWidthClass"
+        >
+          <AdminSidebarNav :mode="sidebarMode" />
+        </aside>
+
+        <main class="min-w-0 flex-1">
           <slot />
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
   </div>
 </template>

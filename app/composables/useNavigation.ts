@@ -41,10 +41,10 @@ export const USER_MOBILE_TABS_RIGHT: NavItem[] = [
 ]
 
 export const ADMIN_NAV_ITEMS: NavItem[] = [
-  { label: 'User Management', to: '/admin/users', icon: 'i-lucide-users' },
-  { label: 'Reports & Analytics', to: '/admin/reports', icon: 'i-lucide-bar-chart-2' },
-  { label: 'Subscription', to: '/admin/subscriptions', icon: 'i-lucide-credit-card' },
-  { label: 'Approvals', to: '/admin/approvals', icon: 'i-lucide-shield-check' }
+  { label: 'User Management', to: '/admin/users', icon: 'i-lucide-user-cog' },
+  { label: 'Reports & Analytics', to: '/admin/reports', icon: 'i-lucide-bar-chart-3' },
+  { label: 'Subscription', to: '/admin/subscriptions', icon: 'i-lucide-tag' },
+  { label: 'Approvals', to: '/admin/approvals', icon: 'i-lucide-badge-check' }
 ]
 
 export const PUBLIC_NAV_ITEMS: NavItem[] = [

@@ -76,12 +76,13 @@
   --color-info: #1F5FD6;
   --color-success: #22A34A;
   --color-page: #FAF8F7;
+  --color-admin-canvas: #F3F4F6;
   --color-surface: #FFFFFF;
   --color-border: #EDE5E2;
   --color-ink: #171412;
   --color-muted: #6B625E;
 
-  /* Peach gradient endpoints (landing hero, auth brand panel, mobile app header ONLY) */
+  /* Peach gradient endpoints */
   --color-peach-start: #FF9B86;
   --color-peach-end: #FFDFD4;
 
@@ -134,7 +135,7 @@
   html {
     font-family: var(--font-sans);
     font-size: 16px;
-    background-color: var(--color-page);
+    background-color: var(--color-brand-50);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -142,12 +143,22 @@
   }
 
   body {
-    font-size: 0.875rem; /* 14px default body */
+    font-size: 0.875rem;
     line-height: 1.5;
-    background-color: var(--color-page);
+    background-color: var(--color-brand-50);
+    background-image: url('/images/global-bg.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
     color: var(--color-ink);
     min-block-size: 100dvh;
     overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      background-attachment: fixed;
+    }
   }
 
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
@@ -167,20 +178,56 @@
   }
 }
 
-/* Approved peach gradient: landing hero, auth brand panel, and mobile app header ONLY */
+/* Global app background image surface */
+.bg-app-global {
+  background-color: var(--color-brand-50);
+  background-image: url('/images/global-bg.png');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .bg-app-global {
+    background-attachment: fixed;
+  }
+}
+
+/* Approved peach gradient fallback / header token */
 .bg-peach-gradient {
   background-image: linear-gradient(135deg, var(--color-peach-start) 0%, var(--color-peach-end) 100%);
 }
 
-/* Motivational quotes only (Playfair Display italic) */
+/* Playfair Display italic (splash headings & motivational quotes) */
 .font-quote {
   font-family: var(--font-quote);
   font-style: italic;
 }
 
-/* Landing hero fluid display size */
+/* Landing / Splash hero fluid display size */
 .text-hero {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+/* Soft mirrored reflection under the splash team illustration */
+.splash-reflection {
+  transform: scaleY(-1);
+  opacity: 0.24;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, transparent 72%);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Exact 8-spoke GoalShare splash loading spinner */
+@keyframes goalshare-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.goalshare-spinner {
+  animation: goalshare-spin 1.1s steps(8, end) infinite;
 }

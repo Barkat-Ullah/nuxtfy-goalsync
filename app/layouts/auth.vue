@@ -7,31 +7,28 @@ const isWideForm = computed(() => Boolean(route.meta.authWide))
 </script>
 
 <template>
-  <div v-if="isCenteredStatus" class="flex min-h-dvh flex-col bg-page text-ink">
-    <header class="border-b border-border bg-surface">
-      <div class="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-4 md:px-6">
-        <BrandLogo to="/" size="sm" />
-      </div>
-    </header>
-
-    <main class="flex flex-1 items-center justify-center px-4 py-10 md:px-6">
+  <!-- Centered Status Layout (/onboarding/pending, /onboarding/approved) over global-bg.png -->
+  <div v-if="isCenteredStatus" class="bg-app-global flex min-h-dvh flex-col text-ink">
+    <main class="flex flex-1 items-center justify-center px-4 py-8 md:px-6">
       <div class="w-full max-w-[480px] min-w-0">
         <slot />
       </div>
     </main>
   </div>
 
-  <div v-else class="min-h-dvh bg-surface text-ink lg:grid lg:grid-cols-2">
+  <!-- App-faithful Global Background Split Layout (Mobile: full global-bg, Desktop: 2-col split over global-bg) -->
+  <div v-else class="bg-app-global min-h-dvh text-ink lg:grid lg:h-dvh lg:grid-cols-2 lg:overflow-hidden">
     <aside
       aria-label="GoalShare brand panel"
-      class="bg-peach-gradient hidden flex-col justify-between border-r border-border p-10 lg:flex xl:p-14"
+      class="hidden flex-col justify-between border-r border-ink/10 p-8 lg:flex xl:p-12"
     >
       <BrandLogo
         :to="isAdminEntry ? '/admin' : '/'"
+        size="md"
         :subtitle="isAdminEntry ? 'Admin Portal' : undefined"
       />
 
-      <div class="my-auto max-w-md py-6">
+      <div class="my-auto max-w-lg py-4">
         <template v-if="isAdminEntry">
           <h2 class="text-2xl font-bold tracking-tight text-ink">
             GoalShare Administration
@@ -42,26 +39,34 @@ const isWideForm = computed(() => Boolean(route.meta.authWide))
         </template>
 
         <template v-else>
-          <div class="overflow-hidden rounded-2xl border border-ink/10 bg-surface/40 shadow-sm">
+          <div class="mx-auto flex max-w-md flex-col items-center">
             <img
-              src="/images/hero-schedule-sales.png"
-              alt="Sales professional moving forward with briefcase"
-              width="259"
-              height="308"
-              class="mx-auto block h-64 w-full object-contain object-center"
+              src="/images/splash.png"
+              alt="GoalShare team of professionals"
+              width="1572"
+              height="857"
+              class="block max-h-[34vh] w-full max-w-sm object-contain"
+            >
+            <img
+              src="/images/splash.png"
+              alt=""
+              aria-hidden="true"
+              width="1572"
+              height="857"
+              class="splash-reflection -mt-1 block h-16 w-full max-w-sm object-cover object-bottom"
             >
           </div>
 
-          <h2 class="mt-6 text-2xl font-bold tracking-tight text-ink xl:text-3xl">
-            Turn Your Schedule into Sales
+          <h2 class="font-quote mt-3 text-center text-3xl font-bold text-ink">
+            Stay on Top of Your Earnings
           </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink/80 xl:text-base">
-            Whether you're a barber, beautician, or sales professional — manage clients, track earnings, and grow your business in one app.
+          <p class="mx-auto mt-2 max-w-md text-center text-sm leading-relaxed text-ink/80">
+            See how much you've achieved today, this week, or this month — all at a glance. No more guesswork, only growth.
           </p>
         </template>
       </div>
 
-      <p v-if="!isAdminEntry" class="font-quote text-base text-ink/85">
+      <p v-if="!isAdminEntry" class="font-quote text-center text-sm text-ink/75">
         “No more guesswork, only growth.”
       </p>
       <p v-else class="text-xs text-ink/70">
@@ -69,8 +74,8 @@ const isWideForm = computed(() => Boolean(route.meta.authWide))
       </p>
     </aside>
 
-    <div class="flex min-h-dvh flex-col bg-surface">
-      <header class="flex h-16 items-center justify-between border-b border-border px-4 sm:px-6 lg:hidden">
+    <div class="flex min-h-dvh flex-col lg:h-dvh lg:min-h-0">
+      <header class="flex h-14 shrink-0 items-center justify-between px-4 sm:px-6 lg:hidden">
         <BrandLogo
           :to="isAdminEntry ? '/admin' : '/'"
           size="sm"
@@ -79,16 +84,16 @@ const isWideForm = computed(() => Boolean(route.meta.authWide))
         <NuxtLink
           v-if="!isAdminEntry"
           to="/"
-          class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
+          class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-ink/75 transition-colors duration-150 hover:text-ink"
         >
           Home
         </NuxtLink>
       </header>
 
-      <main class="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 lg:py-12">
+      <main class="flex flex-1 items-center justify-center px-4 py-3 sm:px-6 lg:bg-surface/45 lg:py-6">
         <div
-          class="w-full min-w-0"
-          :class="isWideForm ? 'max-w-[540px]' : 'max-w-[440px]'"
+          class="w-full min-w-0 rounded-2xl p-2 sm:p-5 lg:border lg:border-ink/10 lg:bg-surface/85 lg:p-6 lg:shadow-sm"
+          :class="isWideForm ? 'max-w-[560px]' : 'max-w-[440px]'"
         >
           <slot />
         </div>

@@ -16,13 +16,13 @@ const selectedPlanName = computed(() => {
 
 <template>
   <AuthStatusCard
-    image-src="/images/status-waiting-approval.png"
+    image-src="/images/wait.png"
     image-alt="Hourglass representing pending account approval"
     title="Waiting for Approval"
     description="We've received your request! Our team is reviewing it carefully — you'll be notified once it's approved."
   >
     <template #details>
-      <dl class="divide-y divide-border rounded-xl border border-border bg-page text-sm">
+      <dl class="divide-y divide-border rounded-xl border border-border bg-surface/80 text-sm">
         <div class="flex items-center justify-between gap-4 px-4 py-3">
           <dt class="text-muted">
             Business Type
@@ -58,6 +58,7 @@ const selectedPlanName = computed(() => {
         variant="outline"
         color="neutral"
         block
+        class="bg-surface/80"
       />
       <UButton
         type="button"

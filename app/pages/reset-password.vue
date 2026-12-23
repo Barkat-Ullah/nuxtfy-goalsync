@@ -50,11 +50,11 @@ async function onSubmit(_event: FormSubmitEvent<ResetPasswordState>) {
 
 <template>
   <div>
-    <div class="mb-6">
+    <div class="mb-6 text-center">
       <h1 class="text-2xl font-bold tracking-tight text-ink">
         Reset Password
       </h1>
-      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+      <p class="mx-auto mt-1.5 max-w-xs text-sm leading-relaxed text-muted">
         Create a new password for your GoalShare account.
       </p>
     </div>
@@ -62,7 +62,7 @@ async function onSubmit(_event: FormSubmitEvent<ResetPasswordState>) {
     <div
       v-if="submitError"
       role="alert"
-      class="mb-5 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-3 text-sm text-accent-700"
+      class="mb-4 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-2.5 text-sm text-accent-700"
     >
       <UIcon name="i-lucide-alert-circle" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>{{ submitError }}</span>
@@ -75,12 +75,12 @@ async function onSubmit(_event: FormSubmitEvent<ResetPasswordState>) {
       class="flex flex-col gap-4"
       @submit="onSubmit"
     >
-      <UFormField label="New Password" name="newPassword" help="At least 8 characters." required>
+      <UFormField label="New Password" name="newPassword" required>
         <PasswordInput
           id="reset-new-password"
           v-model="state.newPassword"
           name="newPassword"
-          placeholder="Enter new password"
+          placeholder="At least 8 characters"
           autocomplete="new-password"
           enterkeyhint="next"
           required
@@ -105,11 +105,11 @@ async function onSubmit(_event: FormSubmitEvent<ResetPasswordState>) {
         color="primary"
         block
         :loading="submitting"
-        class="mt-2 h-11"
+        class="mt-1 h-11"
       />
     </UForm>
 
-    <p class="mt-6 text-center text-sm text-muted">
+    <p class="mt-5 text-center text-sm text-muted">
       <NuxtLink
         to="/login"
         class="font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"

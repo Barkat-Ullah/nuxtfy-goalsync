@@ -9,6 +9,14 @@ definePageMeta({
 const toast = useToast()
 const { switchPersona, switching } = useAuth()
 
+const DEMO_REGISTER_USER = {
+  fullName: 'Marcus Bell',
+  email: 'marcus.bell@goalshare.app',
+  password: 'GoalShare@123',
+  confirmPassword: 'GoalShare@123',
+  acceptedTerms: true
+}
+
 const schema = z.object({
   fullName: z.string().trim().min(2, 'Please enter your full name.'),
   email: z.string().trim().email('Enter a valid email address.'),
@@ -25,15 +33,16 @@ const schema = z.object({
 type RegisterFormState = z.output<typeof schema>
 
 const state = reactive<RegisterFormState>({
-  fullName: '',
-  email: '',
-  password: '',
-  confirmPassword: '',
-  acceptedTerms: false
+  ...DEMO_REGISTER_USER
 })
 
 const submitError = ref<string | null>(null)
 const submitting = ref(false)
+
+function fillDemoUser() {
+  Object.assign(state, DEMO_REGISTER_USER)
+  submitError.value = null
+}
 
 async function onSubmit(event: FormSubmitEvent<RegisterFormState>) {
   if (submitting.value || switching.value) return
@@ -57,29 +66,36 @@ async function onSubmit(event: FormSubmitEvent<RegisterFormState>) {
     submitting.value = false
   }
 }
-
-async function handleGoogleRegister() {
-  if (submitting.value || switching.value) return
-  submitError.value = null
-  await switchPersona('user_pending', '/onboarding/profile')
-}
 </script>
 
 <template>
   <div>
-    <div class="mb-6">
-      <h1 class="text-2xl font-bold tracking-tight text-ink">
-        Create an Account
-      </h1>
-      <p class="mt-1.5 text-sm text-muted">
-        Start your 3-month free trial and organize your goals in minutes.
-      </p>
+    <div class="mb-4 flex items-center justify-between gap-2">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-ink sm:text-2xl">
+          Create an Account
+        </h1>
+        <p class="mt-0.5 text-xs text-muted sm:text-sm">
+          Start your 3-month free trial in minutes.
+        </p>
+      </div>
+
+      <UButton
+        type="button"
+        label="Demo User"
+        icon="i-lucide-user-check"
+        size="xs"
+        variant="soft"
+        color="primary"
+        class="shrink-0"
+        @click="fillDemoUser"
+      />
     </div>
 
     <div
       v-if="submitError"
       role="alert"
-      class="mb-5 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-3 text-sm text-accent-700"
+      class="mb-3 flex items-start gap-2 rounded-lg border border-accent-200 bg-accent-50 px-3 py-2 text-xs text-accent-700"
     >
       <UIcon name="i-lucide-alert-circle" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>{{ submitError }}</span>
@@ -89,7 +105,7 @@ async function handleGoogleRegister() {
       :schema="schema"
       :state="state"
       :validate-on="['blur', 'change']"
-      class="flex flex-col gap-4"
+      class="flex flex-col gap-3"
       @submit="onSubmit"
     >
       <UFormField label="Full Name" name="fullName" required>
@@ -121,12 +137,12 @@ async function handleGoogleRegister() {
         />
       </UFormField>
 
-      <UFormField label="Password" name="password" help="At least 8 characters." required>
+      <UFormField label="Password" name="password" required>
         <PasswordInput
           id="register-password"
           v-model="state.password"
           name="password"
-          placeholder="Create a password"
+          placeholder="At least 8 characters"
           autocomplete="new-password"
           enterkeyhint="next"
           required
@@ -153,8 +169,8 @@ async function handleGoogleRegister() {
           color="primary"
         >
           <template #label>
-            <span class="text-xs leading-relaxed text-muted">
-              By continuing, you confirm that you are 18 years or older and agree to our
+            <span class="text-xs leading-snug text-muted">
+              By continuing, you confirm that you are 18+ and agree to our
               <NuxtLink to="/register#terms" class="font-medium text-brand-600 hover:underline">Terms &amp; Conditions</NuxtLink>
               and
               <NuxtLink to="/register#privacy" class="font-medium text-brand-600 hover:underline">Privacy Policy</NuxtLink>.
@@ -169,30 +185,29 @@ async function handleGoogleRegister() {
         color="primary"
         block
         :loading="submitting || switching"
-        class="mt-1 h-11"
+        class="mt-1 h-10"
       />
     </UForm>
 
-    <p class="mt-5 text-center text-sm text-muted">
-      Already have an account?
-      <NuxtLink
-        to="/login"
-        class="font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted sm:text-sm">
+      <span>
+        Already have an account?
+        <NuxtLink
+          to="/login"
+          class="font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"
+        >
+          Log in
+        </NuxtLink>
+      </span>
+
+      <button
+        type="button"
+        class="cursor-pointer font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"
+        :disabled="switching"
+        @click="switchPersona('user_approved', '/dashboard')"
       >
-        Log in
-      </NuxtLink>
-    </p>
-
-    <div class="my-5 flex items-center gap-3" aria-hidden="true">
-      <div class="h-px flex-1 bg-border" />
-      <span class="text-xs font-medium text-muted">or</span>
-      <div class="h-px flex-1 bg-border" />
+        Open Demo Dashboard →
+      </button>
     </div>
-
-    <GoogleAuthButton
-      label="Google Login"
-      :loading="switching"
-      @click="handleGoogleRegister"
-    />
   </div>
 </template>

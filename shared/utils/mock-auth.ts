@@ -5,14 +5,14 @@ export const MOCK_SESSION_COOKIE_NAME = 'goalshare_session'
 export const MOCK_USERS: Record<Exclude<MockAuthPersonaId, 'guest'>, AuthUser> = {
   user_approved: {
     id: 'usr_01',
-    name: 'Hannah Reyes',
-    firstName: 'Hannah',
-    email: 'hannah.reyes@goalshare.app',
+    name: 'Zahirul Piash',
+    firstName: 'Zahirul',
+    email: 'zahirul.piash@goalshare.app',
     role: 'USER',
     approved: true,
     onboardingStep: 'approved',
-    title: 'Account Executive',
-    avatarAlt: 'Hannah Reyes'
+    title: 'Sales Professional',
+    avatarAlt: 'Zahirul Piash'
   },
   user_pending: {
     id: 'usr_02',

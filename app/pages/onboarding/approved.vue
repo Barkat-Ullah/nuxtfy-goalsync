@@ -4,27 +4,30 @@ definePageMeta({
   authCentered: true
 })
 
-const { isAuthenticated, isApproved } = useAuth()
+const { logout, switching } = useAuth()
 
-const primaryTarget = computed(() =>
-  isAuthenticated.value && isApproved.value ? '/dashboard' : '/login'
-)
+async function handleProceedToLogin() {
+  if (switching.value) return
+  await logout('/login')
+}
 </script>
 
 <template>
   <AuthStatusCard
-    image-src="/images/status-request-approved.png"
+    image-src="/images/approve.png"
     image-alt="Approved document with green checkmark and stamp"
     title="Request Approved!"
     description="Congratulations — your request has been successfully approved. You can now access all features linked to this request."
   >
     <template #actions>
       <UButton
-        :to="primaryTarget"
-        :label="primaryTarget === '/dashboard' ? 'Log in to Dashboard' : 'Log in'"
+        type="button"
+        label="Log in"
         color="primary"
         block
+        :loading="switching"
         class="h-11"
+        @click="handleProceedToLogin"
       />
     </template>
   </AuthStatusCard>

@@ -10,6 +10,11 @@ const route = useRoute()
 const toast = useToast()
 const { switchPersona, switching } = useAuth()
 
+const DEMO_LOGIN_USER = {
+  email: 'zahirul.piash@goalshare.app',
+  password: 'GoalShare@123'
+}
+
 const schema = z.object({
   email: z.string().trim().email('Enter a valid email address.'),
   password: z.string().min(6, 'Password must be at least 6 characters.')
@@ -18,12 +23,16 @@ const schema = z.object({
 type LoginFormState = z.output<typeof schema>
 
 const state = reactive<LoginFormState>({
-  email: '',
-  password: ''
+  ...DEMO_LOGIN_USER
 })
 
 const submitError = ref<string | null>(null)
 const submitting = ref(false)
+
+function fillDemoUser() {
+  Object.assign(state, DEMO_LOGIN_USER)
+  submitError.value = null
+}
 
 async function onSubmit(event: FormSubmitEvent<LoginFormState>) {
   if (submitting.value || switching.value) return
@@ -50,29 +59,36 @@ async function onSubmit(event: FormSubmitEvent<LoginFormState>) {
     submitting.value = false
   }
 }
-
-async function handleGoogleLogin() {
-  if (submitting.value || switching.value) return
-  submitError.value = null
-  await switchPersona('user_approved', '/dashboard')
-}
 </script>
 
 <template>
   <div>
-    <div class="mb-6">
-      <h1 class="text-2xl font-bold tracking-tight text-ink">
-        Welcome Back
-      </h1>
-      <p class="mt-1.5 text-sm leading-relaxed text-muted">
-        Log in to continue managing your clients and boosting your sales.
-      </p>
+    <div class="mb-5 flex items-start justify-between gap-2">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-ink">
+          Welcome Back
+        </h1>
+        <p class="mt-1 text-sm leading-relaxed text-muted">
+          Log in to continue managing your clients and boosting your sales.
+        </p>
+      </div>
+
+      <UButton
+        type="button"
+        label="Demo User"
+        icon="i-lucide-user-check"
+        size="xs"
+        variant="soft"
+        color="primary"
+        class="shrink-0"
+        @click="fillDemoUser"
+      />
     </div>
 
     <div
       v-if="route.query.reason === 'expired'"
       role="alert"
-      class="mb-5 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-3 text-sm text-accent-700"
+      class="mb-4 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-2.5 text-sm text-accent-700"
     >
       <UIcon name="i-lucide-alert-circle" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>Your session has expired. Please log in again.</span>
@@ -81,7 +97,7 @@ async function handleGoogleLogin() {
     <div
       v-if="submitError"
       role="alert"
-      class="mb-5 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-3 text-sm text-accent-700"
+      class="mb-4 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-2.5 text-sm text-accent-700"
     >
       <UIcon name="i-lucide-alert-circle" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>{{ submitError }}</span>
@@ -135,7 +151,7 @@ async function handleGoogleLogin() {
         color="primary"
         block
         :loading="submitting || switching"
-        class="mt-2 h-11"
+        class="mt-1 h-11"
       />
     </UForm>
 
@@ -149,19 +165,7 @@ async function handleGoogleLogin() {
       </NuxtLink>
     </p>
 
-    <div class="my-5 flex items-center gap-3" aria-hidden="true">
-      <div class="h-px flex-1 bg-border" />
-      <span class="text-xs font-medium text-muted">or</span>
-      <div class="h-px flex-1 bg-border" />
-    </div>
-
-    <GoogleAuthButton
-      label="Google Login"
-      :loading="switching"
-      @click="handleGoogleLogin"
-    />
-
-    <div class="mt-6 rounded-xl border border-border bg-page p-3.5">
+    <div class="mt-5 rounded-xl border border-border bg-page p-3">
       <p class="text-xs font-medium text-muted">
         Mock session shortcuts
       </p>

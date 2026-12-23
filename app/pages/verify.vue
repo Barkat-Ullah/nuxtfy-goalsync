@@ -65,12 +65,17 @@ function handleResend() {
     @resend="handleResend"
   >
     <template #footer>
-      <NuxtLink
-        to="/register"
-        class="text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
-      >
-        Back to Create an Account
-      </NuxtLink>
+      <div class="flex flex-col items-center gap-1.5">
+        <p class="text-xs text-muted">
+          Demo: enter any 5 digits (e.g. <span class="font-medium text-ink tabular-nums">12345</span>)
+        </p>
+        <NuxtLink
+          to="/register"
+          class="text-sm font-medium text-muted transition-colors duration-150 hover:text-ink"
+        >
+          Back to Create an Account
+        </NuxtLink>
+      </div>
     </template>
   </CodeVerificationForm>
 </template>

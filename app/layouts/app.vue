@@ -28,7 +28,7 @@ function toggleDesktopSidebar() {
 function handleNewGoal() {
   toast.add({
     title: 'New goal',
-    description: 'Goal creation modal/drawer will be built in the screens phase.',
+    description: 'Goal creation modal/drawer will be connected with the Mission screens.',
     icon: 'i-lucide-target',
     color: 'primary'
   })
@@ -36,15 +36,15 @@ function handleNewGoal() {
 </script>
 
 <template>
-  <div class="flex min-h-dvh bg-page text-ink">
+  <div class="bg-app-global flex min-h-dvh text-ink">
     <!-- Desktop collapsible sidebar (1024-1279px icon-only, >=1280px 256px expanded) -->
     <aside
       aria-label="Workspace sidebar"
-      class="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 lg:flex"
+      class="sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-surface/90 bg-surface/80 transition-[width] duration-200 lg:flex"
       :class="sidebarWidthClass"
     >
       <div
-        class="flex h-16 items-center border-b border-border"
+        class="flex h-18 items-center border-b border-border/70"
         :class="sidebarHeaderAlignClass"
       >
         <BrandLogo
@@ -87,14 +87,14 @@ function handleNewGoal() {
         @new-goal="handleNewGoal"
       />
 
-      <main class="min-w-0 flex-1 px-4 py-4 pb-24 md:px-6 md:py-6 md:pb-8">
+      <main class="min-w-0 flex-1 px-4 pt-3 pb-28 md:px-6 md:py-6 md:pb-8">
         <div class="mx-auto w-full max-w-[1440px] min-w-0">
           <slot />
         </div>
       </main>
     </div>
 
-    <!-- Mobile bottom tab bar (< 768px) -->
+    <!-- Floating pill bottom tab bar (< 768px) -->
     <MobileBottomNav @new-goal="handleNewGoal" />
   </div>
 </template>

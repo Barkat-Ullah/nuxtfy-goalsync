@@ -7,8 +7,7 @@ const emit = defineEmits<{
 
 const { user, logout } = useAuth()
 
-const displayFirstName = computed(() => user.value?.firstName ?? 'there')
-const displayName = computed(() => user.value?.name ?? 'GoalShare Member')
+const displayName = computed(() => user.value?.name ?? 'Zahirul Piash')
 
 const accountMenuItems = computed(() => [
   [
@@ -41,59 +40,55 @@ const accountMenuItems = computed(() => [
 </script>
 
 <template>
-  <!-- Mobile app header (< 768px): approved peach gradient -->
-  <header class="bg-peach-gradient sticky top-0 z-20 border-b border-border px-4 py-3 md:hidden">
+  <!-- Mobile header (< 768px): exact match to user-dashboardpage.png directly over global-bg.png -->
+  <header class="sticky top-0 z-20 px-4 pt-4 pb-2 md:hidden">
     <div class="flex items-center justify-between gap-2">
-      <div class="flex min-w-0 items-center gap-2.5">
-        <UAvatar :alt="displayName" size="sm" class="shrink-0 bg-surface text-brand-600 ring-1 ring-border" />
+      <NuxtLink to="/profile" class="flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+        <UAvatar
+          :alt="displayName"
+          size="lg"
+          class="size-12 shrink-0 bg-surface text-brand-700 ring-2 ring-surface/80"
+        />
         <div class="min-w-0">
-          <p class="text-xs font-medium text-ink/75">
-            Welcome back
+          <p class="text-xs font-medium text-ink/80">
+            Welcome!
           </p>
-          <p class="truncate text-sm font-bold text-ink">
-            Hi, {{ displayFirstName }}
+          <p class="truncate text-lg font-bold tracking-tight text-ink">
+            {{ displayName }}
           </p>
         </div>
-      </div>
+      </NuxtLink>
 
-      <div class="flex shrink-0 items-center gap-1">
+      <div class="flex shrink-0 items-center gap-2">
         <UButton
           to="/community"
           icon="i-lucide-users"
           variant="ghost"
           color="neutral"
           aria-label="Community"
-          class="size-11 justify-center rounded-lg bg-surface/65 p-0 text-ink hover:bg-surface"
+          class="size-11 justify-center rounded-full border border-surface/90 bg-surface/65 p-0 text-ink shadow-xs hover:bg-surface"
         />
         <UButton
           to="/messages"
-          icon="i-lucide-message-square"
+          icon="i-lucide-message-circle"
           variant="ghost"
           color="neutral"
           aria-label="Messages"
-          class="size-11 justify-center rounded-lg bg-surface/65 p-0 text-ink hover:bg-surface"
-        />
-        <UButton
-          icon="i-lucide-menu"
-          variant="ghost"
-          color="neutral"
-          aria-label="Open navigation menu"
-          class="size-11 justify-center rounded-lg bg-surface/65 p-0 text-ink hover:bg-surface"
-          @click="emit('openDrawer')"
+          class="size-11 justify-center rounded-full border border-surface/90 bg-surface/65 p-0 text-ink shadow-xs hover:bg-surface"
         />
       </div>
     </div>
   </header>
 
-  <!-- Tablet & Desktop top navbar (>= 768px): flat surface -->
-  <header class="sticky top-0 z-20 hidden h-16 items-center justify-between gap-4 border-b border-border bg-surface px-6 md:flex">
+  <!-- Tablet & Desktop header (>= 768px): harmonious warm translucent top bar matching user-dashboardpage.png -->
+  <header class="sticky top-0 z-20 hidden h-18 items-center justify-between gap-4 border-b border-surface/80 bg-surface/60 px-6 md:flex">
     <div class="flex min-w-0 items-center gap-3">
       <UButton
         icon="i-lucide-menu"
         variant="ghost"
         color="neutral"
         aria-label="Open navigation menu"
-        class="size-10 justify-center p-0 lg:hidden"
+        class="size-10 justify-center rounded-full border border-surface/80 bg-surface/70 p-0 text-ink hover:bg-surface lg:hidden"
         @click="emit('openDrawer')"
       />
       <UButton
@@ -101,25 +96,26 @@ const accountMenuItems = computed(() => [
         variant="ghost"
         color="neutral"
         aria-label="Toggle sidebar"
-        class="hidden size-10 justify-center p-0 lg:inline-flex"
+        class="hidden size-10 justify-center rounded-full border border-surface/80 bg-surface/70 p-0 text-ink hover:bg-surface lg:inline-flex"
         @click="emit('toggleSidebar')"
       />
 
       <div class="min-w-0">
-        <p class="truncate text-sm font-semibold text-ink">
-          Welcome back, {{ displayFirstName }}
+        <p class="text-xs font-medium text-ink/75">
+          Welcome!
         </p>
-        <p class="truncate text-xs text-muted">
-          {{ user?.title ?? 'GoalShare Workspace' }}
+        <p class="truncate text-base font-bold tracking-tight text-ink">
+          {{ displayName }}
         </p>
       </div>
     </div>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2.5">
       <UButton
         label="New goal"
         icon="i-lucide-plus"
         color="primary"
+        class="rounded-full px-4"
         @click="emit('newGoal')"
       />
 
@@ -130,18 +126,18 @@ const accountMenuItems = computed(() => [
           variant="ghost"
           color="neutral"
           aria-label="Community"
-          class="size-10 justify-center p-0"
+          class="size-10 justify-center rounded-full border border-surface/90 bg-surface/75 p-0 text-ink hover:bg-surface"
         />
       </UTooltip>
 
       <UTooltip text="Messages">
         <UButton
           to="/messages"
-          icon="i-lucide-message-square"
+          icon="i-lucide-message-circle"
           variant="ghost"
           color="neutral"
           aria-label="Messages"
-          class="size-10 justify-center p-0"
+          class="size-10 justify-center rounded-full border border-surface/90 bg-surface/75 p-0 text-ink hover:bg-surface"
         />
       </UTooltip>
 
@@ -149,9 +145,9 @@ const accountMenuItems = computed(() => [
         <button
           type="button"
           aria-label="Open account menu"
-          class="flex h-10 cursor-pointer items-center gap-2 rounded-lg px-2 transition-colors duration-150 hover:bg-page"
+          class="flex h-10 cursor-pointer items-center gap-2 rounded-full border border-surface/90 bg-surface/75 px-2.5 transition-colors duration-150 hover:bg-surface"
         >
-          <UAvatar :alt="displayName" size="sm" class="bg-brand-100 text-brand-700" />
+          <UAvatar :alt="displayName" size="xs" class="bg-brand-100 text-brand-700" />
           <span class="hidden max-w-32 truncate text-sm font-medium text-ink xl:inline">
             {{ displayName }}
           </span>

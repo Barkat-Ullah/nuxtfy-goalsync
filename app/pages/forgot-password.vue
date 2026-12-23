@@ -8,6 +8,8 @@ definePageMeta({
 
 const toast = useToast()
 
+const DEMO_RESET_EMAIL = 'hannah.reyes@goalshare.app'
+
 const schema = z.object({
   email: z.string().trim().email('Enter a valid email address.')
 })
@@ -15,7 +17,7 @@ const schema = z.object({
 type ForgotFormState = z.output<typeof schema>
 
 const state = reactive<ForgotFormState>({
-  email: ''
+  email: DEMO_RESET_EMAIL
 })
 
 const submitting = ref(false)
@@ -48,19 +50,19 @@ async function onSubmit(event: FormSubmitEvent<ForgotFormState>) {
 
 <template>
   <div>
-    <div class="mb-6">
+    <div class="mb-6 text-center">
       <h1 class="text-2xl font-bold tracking-tight text-ink">
         Forgot Password
       </h1>
-      <p class="mt-1.5 text-sm leading-relaxed text-muted">
-        Enter your email here. Provide a valid email address to reset your password.
+      <p class="mx-auto mt-1.5 max-w-xs text-sm leading-relaxed text-muted">
+        Enter your email here. Provide a valid email to reset your password.
       </p>
     </div>
 
     <div
       v-if="submitError"
       role="alert"
-      class="mb-5 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-3 text-sm text-accent-700"
+      class="mb-4 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-2.5 text-sm text-accent-700"
     >
       <UIcon name="i-lucide-alert-circle" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
       <span>{{ submitError }}</span>
@@ -98,7 +100,7 @@ async function onSubmit(event: FormSubmitEvent<ForgotFormState>) {
       />
     </UForm>
 
-    <p class="mt-6 text-center text-sm text-muted">
+    <p class="mt-5 text-center text-sm text-muted">
       Remember your password?
       <NuxtLink
         to="/login"

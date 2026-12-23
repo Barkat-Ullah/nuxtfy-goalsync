@@ -14,16 +14,10 @@ withDefaults(
   }
 )
 
-const iconSizeClass = {
-  sm: 'size-8',
-  md: 'size-9',
-  lg: 'size-12'
-}
-
-const textSizeClass = {
-  sm: 'text-base',
-  md: 'text-lg',
-  lg: 'text-2xl'
+const imgHeightClass = {
+  sm: 'h-8',
+  md: 'h-10',
+  lg: 'h-14'
 }
 </script>
 
@@ -33,34 +27,17 @@ const textSizeClass = {
     class="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
     aria-label="GoalShare home"
   >
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      class="shrink-0"
-      :class="iconSizeClass[size]"
-      aria-hidden="true"
+    <img
+      src="/images/m-logo.png"
+      alt="GoalShare"
+      width="991"
+      height="1332"
+      class="w-auto shrink-0 object-contain"
+      :class="imgHeightClass[size]"
     >
-      <!-- Target rings matching Splash reference -->
-      <circle cx="20" cy="19" r="14" class="fill-accent" />
-      <circle cx="20" cy="19" r="8.5" class="fill-surface" />
-      <circle cx="20" cy="19" r="4" class="fill-accent" />
-      <!-- Back right person -->
-      <circle cx="34" cy="22" r="5" class="fill-ink" />
-      <path d="M25.5 39C25.5 32.9249 29.3056 28 34 28C38.6944 28 42.5 32.9249 42.5 39V41H25.5V39Z" class="fill-brand-500" />
-      <!-- Front left person -->
-      <circle cx="23.5" cy="26.5" r="4.8" class="fill-ink" />
-      <path d="M14.5 42C14.5 36.201 18.5294 31.5 23.5 31.5C28.4706 31.5 32.5 36.201 32.5 42V44H14.5V42Z" class="fill-brand-600" />
-    </svg>
 
-    <span v-if="!compact" class="flex flex-col leading-none">
-      <span
-        class="font-bold tracking-tight text-ink"
-        :class="textSizeClass[size]"
-      >
-        GoalShare
-      </span>
-      <span v-if="subtitle" class="mt-0.5 text-xs font-medium text-muted">
+    <span v-if="!compact && subtitle" class="flex flex-col leading-none">
+      <span class="text-xs font-semibold tracking-wide text-muted uppercase">
         {{ subtitle }}
       </span>
     </span>
